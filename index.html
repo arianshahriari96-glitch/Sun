@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape the Sun - دانلود برای مک</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#2b1408;color:#fff4e2;font:17px/1.8 -apple-system,"Segoe UI",Tahoma,sans-serif}
+header{background:radial-gradient(circle at 50% 118%,#ffe08a 0 22%,#ff9d2e 23% 38%,#d9480f 60%,#7a240a 100%);padding:64px 20px 96px;text-align:center}
+h1{margin:0;font-size:44px;line-height:1.1;text-shadow:0 2px 14px #5a1a06}
+main{max-width:560px;margin:-44px auto 0;padding:0 20px 48px}
+button{display:block;width:100%;min-height:72px;border:0;border-radius:14px;background:#ffe08a;color:#3a1606;font:700 21px/1.4 -apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer;box-shadow:0 8px 24px #0006}
+button:disabled{cursor:default;opacity:.85}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+progress{width:100%;height:12px;margin-top:16px;accent-color:#ff9d2e}
+#msg{min-height:1.8em;margin:8px 0 24px}
+h2{font-size:22px;margin:0 0 8px}
+ol{margin:0;padding-inline-start:24px}
+b{white-space:nowrap}
+</style>
+</head>
+<body>
+<header><h1 dir="ltr">Escape the Sun</h1></header>
+<main>
+<button id="go">دانلود برای مک (۱۷۰ مگابایت)</button>
+<progress id="bar" max="1" value="0" hidden></progress>
+<p id="msg" role="status">برای مک‌های M1 به بعد و اینتل</p>
+<h2>بار اول چطور باز می‌شه</h2>
+<ol>
+<li>فایل زیپ رو باز کن و روی بازی دو بار کلیک کن. مک جلوش رو می‌گیره، پیام رو ببند.</li>
+<li>برو به <b dir="ltr">System Settings</b> و بعد <b dir="ltr">Privacy &amp; Security</b>.</li>
+<li>پایین صفحه، کنار اسم بازی، <b dir="ltr">Open Anyway</b> رو بزن.</li>
+</ol>
+</main>
+<script>
+// GitHub refuses files over 100 MB, so the zip is stored in pieces and joined here.
+const PARTS=['mac-0.bin','mac-1.bin','mac-2.bin','mac-3.bin'],SIZE=169551654;
+const go=document.getElementById('go'),bar=document.getElementById('bar'),msg=document.getElementById('msg');
+let url;
+function save(){const a=document.createElement('a');a.href=url;a.download='EscapeTheSun-Mac.zip';document.body.append(a);a.click();a.remove()}
+go.onclick=async()=>{
+  if(url)return save();
+  go.disabled=true;bar.hidden=false;let got=0;const blobs=[];
+  try{
+    for(const p of PARTS){
+      const r=await fetch(p);if(!r.ok)throw Error(p+' '+r.status);
+      const chunks=[],rd=r.body.getReader();
+      for(;;){const{done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;bar.value=got/SIZE;
+        msg.textContent='در حال دانلود، صفحه رو نبند: '+Math.floor(got/SIZE*100).toLocaleString('fa')+'٪'}
+      blobs.push(new Blob(chunks));
+    }
+    const zip=new Blob(blobs,{type:'application/zip'});
+    if(zip.size!==SIZE)throw Error('size '+zip.size);
+    url=URL.createObjectURL(zip);save();
+    msg.textContent='تموم شد. فایل توی پوشه‌ی Downloads هست.';go.textContent='دوباره ذخیره کن';
+  }catch(e){console.error(e);msg.textContent='دانلود قطع شد. دوباره دکمه رو بزن.'}
+  go.disabled=false;
+};
+</script>
+</body>
+</html>
