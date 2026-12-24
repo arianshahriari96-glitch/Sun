@@ -15,7 +15,7 @@ button:disabled{cursor:default;opacity:.85}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 progress{width:100%;height:12px;margin-top:16px;accent-color:#ff9d2e}
 #msg{min-height:1.8em;margin:8px 0 24px}
-h2{font-size:22px;margin:0 0 8px}
+h2{font-size:22px;margin:0 0 8px}main p+h2{margin-top:24px}
 ol{margin:0;padding-inline-start:24px}
 b{white-space:nowrap}
 </style>
@@ -26,6 +26,8 @@ b{white-space:nowrap}
 <button id="go">دانلود برای مک (۱۷۰ مگابایت)</button>
 <progress id="bar" max="1" value="0" hidden></progress>
 <p id="msg" role="status">برای مک‌های M1 به بعد و اینتل</p>
+<h2>اگه مک داغ کرد</h2>
+<p>این نسخه سبک‌تر شده. اگه باز هم داغ کرد، توی بازی برو به <b dir="ltr">Settings</b> و <b dir="ltr">Frame limit</b> رو بذار روی <b dir="ltr">30 (COOL)</b>.</p>
 <h2>بار اول چطور باز می‌شه</h2>
 <ol>
 <li>فایل زیپ رو باز کن و روی بازی دو بار کلیک کن. مک جلوش رو می‌گیره، پیام رو ببند.</li>
@@ -35,7 +37,7 @@ b{white-space:nowrap}
 </main>
 <script>
 // GitHub refuses files over 100 MB, so the zip is stored in pieces and joined here.
-const PARTS=['mac-0.bin','mac-1.bin','mac-2.bin','mac-3.bin'],SIZE=169551654;
+const PARTS=['mac-v2-0.bin','mac-v2-1.bin','mac-v2-2.bin','mac-v2-3.bin'],SIZE=169553644;
 const go=document.getElementById('go'),bar=document.getElementById('bar'),msg=document.getElementById('msg');
 let url;
 function save(){const a=document.createElement('a');a.href=url;a.download='EscapeTheSun-Mac.zip';document.body.append(a);a.click();a.remove()}
